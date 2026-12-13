@@ -1,4 +1,3 @@
-# Metasploit-PsExec-Attack-and-Detection
 # Metasploit PsExec: Attack and Detection
 
 I scanned a Windows Domain Controller, used valid admin credentials to get a SYSTEM shell with Metasploit, then detected the attack in Splunk and built a real-time alert that fires on it.
