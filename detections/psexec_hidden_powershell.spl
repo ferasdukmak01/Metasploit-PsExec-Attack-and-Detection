@@ -1,0 +1,10 @@
+# Metasploit PsExec detection: hidden PowerShell payload
+# Fires on PowerShell launched with a hidden window, the fingerprint of
+# the payload Metasploit psexec drops once it has valid admin credentials.
+#
+# Limitation: this keys on the hidden-window flag, which catches this payload
+# but a careful attacker can change it. A stronger version also watches for a
+# service (services.exe) spawning a shell, the lateral movement behavior underneath.
+
+index=main source="WinEventLog:Microsoft-Windows-Sysmon/Operational" powershell "-w hidden"
+| table _time, Computer, CommandLine
